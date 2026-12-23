@@ -1,4 +1,77 @@
+<div align="center">
 
+# Polynomial Logistic Regression
+
+### From Straight Lines to Curved Decisions ? a visual, beginner-to-advanced ML project
+
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-F37626?style=for-the-badge&logo=jupyter&logoColor=white)](https://jupyter.org/)
+[![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)](https://scikit-learn.org/)
+[![NumPy](https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white)](https://numpy.org/)
+
+</div>
+
+---
+
+## 1. Overview
+
+What do you do when a straight line cannot separate your classes? This project starts with **logistic regression** ? the classic linear classifier ? and gives it the power to draw curves by adding **polynomial features**.
+
+The notebook is a complete, visual walkthrough: it generates two noisy concentric rings, fits a linear baseline, engineers polynomial features, builds a leak-free scikit-learn `Pipeline`, selects degree and regularization with cross-validation, evaluates once on a held-out test set, interprets the fitted model, and finally rebuilds polynomial logistic regression from scratch with NumPy gradient descent.
+
+**By the end you will be able to:**
+
+- explain why a linear model underfits a nonlinear pattern;
+- engineer polynomial features and understand what they add;
+- wrap preprocessing and a classifier in a leak-free `Pipeline`;
+- use cross-validation to diagnose underfitting and overfitting;
+- tune polynomial degree and L2 regularization (`C`) with `GridSearchCV`;
+- evaluate with accuracy, precision/recall/F1, ROC AUC, log loss, Brier score, confusion matrix, and calibration;
+- interpret coefficients, odds ratios, and permutation importance;
+- implement polynomial logistic regression from scratch with NumPy.
+
+---
+
+## 2. Project at a glance
+
+| Item | Detail |
+| --- | --- |
+| Dataset | Synthetic two concentric rings (`make_circles`), 600 samples, 2 features (`signal_1`, `signal_2`) |
+| Label noise | ~5% of labels deliberately flipped (`random_state=42`) |
+| Split | Stratified 75% / 25% ? 450 train / 150 test |
+| Models | Linear logistic baseline vs polynomial logistic pipelines |
+| Tuning | 5-fold `StratifiedKFold` + `GridSearchCV` over degree and `C`, refit by log loss |
+| Selected model | `PolynomialFeatures(degree=2)` ? `StandardScaler` ? `LogisticRegression(C=1.0)` |
+| From-scratch model | NumPy gradient descent on the same polynomial features + L2 penalty |
+| Notebook | [`Polynomial_Logistic_Regression_Project.ipynb`](Polynomial_Logistic_Regression_Project.ipynb) ? 46 cells |
+
+### Final scoreboard (reported in the notebook)
+
+| Model | Train accuracy | Test accuracy | Test log loss | Test ROC AUC | Test Brier score |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Baseline ? degree 1 (linear) | 0.6111 | 0.5733 | 0.6966 | 0.4637 | 0.2517 |
+| **Polynomial ? degree 2, C = 1** (selected by CV) | 0.8778 | **0.9200** | **0.2139** | **0.9870** | **0.0593** |
+| Complex ? degree 10, C = 100 (overfit) | 0.8911 | 0.8867 | 0.2566 | 0.9756 | 0.0716 |
+
+---
+
+## 3. Learning roadmap
+
+| Step | Difficulty | Topic | What you see |
+|:--:|:--:|---|---|
+| 0 | Beginner | Setup and visual toolkit | Library versions and plotting helpers |
+| 1 | Beginner | Meet the data | Scatter plot of concentric rings with flipped labels highlighted |
+| 2 | Beginner | Linear baseline | Straight decision boundary and metrics table showing underfitting |
+| 3 | Beginner ? Intermediate | Polynomial features | Expanded feature table and $r^2$ distribution |
+| 4 | Intermediate | First polynomial pipeline | Curved ring-shaped boundary and model comparison |
+| 5 | Intermediate | Degree sweep with CV | Train vs CV accuracy/log-loss curves and boundary panels |
+| 6 | Intermediate ? Advanced | GridSearchCV tuning | CV accuracy and log-loss heatmaps; best degree/C selected |
+| 7 | Intermediate | Final test evaluation | Metrics dashboard, confusion matrix, ROC, calibration |
+| 8 | Advanced | Model interpretation | Coefficients, odds ratios, permutation importance |
+| 9 | Advanced | From-scratch NumPy model | Loss curve, gradient-descent boundary, comparison with sklearn |
+| 10 | All levels | Wrap-up and practice | Final scoreboard, inference example, challenges |
+
+---
 
 ## 4. Components and how each one works
 
